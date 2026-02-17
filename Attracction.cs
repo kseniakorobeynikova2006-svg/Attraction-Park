@@ -42,7 +42,6 @@ namespace AmusementPark
             else
             return false;
         }
-        
         public decimal CalculateGroupPrice(int peopleCount)
         {
             decimal total = Price * peopleCount;
@@ -50,18 +49,17 @@ namespace AmusementPark
             total = total * 0.9m;
             return total;
         }
-        
         public override string ToString()
         {
             return $"{Name} ({Type}) - {Price} руб., от {MinAge} лет";
         }
-        
-        // TODO 1: Проверить свободные места (для будущего расширения)
         public bool HasAvailableSpots(int requiredSpots)
         {
-            // Пока всегда возвращать true
-            // В будущем можно добавить учет текущей загрузки
-            return true;
+            int availableSpots = Capacity - _currentVisitors;
+            if (availableSpots >= requiredSpots)
+                return true;
+            else
+                return false;
         }
     }
 }
