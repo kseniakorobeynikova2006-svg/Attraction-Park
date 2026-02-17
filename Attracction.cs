@@ -1,8 +1,3 @@
-// TODO:
-// 1. Добавить поле для вместимости аттракциона (сколько человек за раз)
-// 2. Реализовать проверку корректности данных (цена, минимальный возраст)
-// 3. Реализовать метод проверки доступности по возрасту
-
 namespace AmusementPark
 {
     public class Attraction
@@ -13,8 +8,7 @@ namespace AmusementPark
         public decimal Price { get; set; }        // Цена билета
         public int MinAge { get; set; }           // Минимальный возраст
         public bool IsWorking { get; set; }       // Работает ли аттракцион
-        
-        // TODO 1: Добавить свойство Capacity (вместимость за один сеанс)
+        public int Capacity { get; set; }   
         // TODO 1: Добавить свойство DurationMinutes (продолжительность сеанса в минутах)
         
         public Attraction(int id, string name, string type, decimal price, 
