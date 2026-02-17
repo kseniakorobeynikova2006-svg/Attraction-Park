@@ -20,8 +20,10 @@ namespace AmusementPark
             MinAge = minAge;
             IsWorking = true; // По умолчанию работает
             
-            // TODO 2: Проверить что цена не отрицательная
-            // Если цена < 0, установить 0
+            if (price < 0)
+                Price = 0;
+            else 
+                Price = price;
             
             // TODO 2: Проверить что минимальный возраст от 0 до 18
             // Если minAge < 0, установить 0
