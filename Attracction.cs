@@ -39,8 +39,9 @@ namespace AmusementPark
         // TODO 3: Проверить доступность по возрасту
         public bool CheckAgeRequirement(int visitorAge)
         {
-            // Вернуть true если visitorAge >= MinAge
-            // Иначе вернуть false
+             if (visitorAge >= MinAge)
+                return true;
+            else
             return false;
         }
         
