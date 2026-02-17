@@ -25,9 +25,12 @@ namespace AmusementPark
             else 
                 Price = price;
             
-            // TODO 2: Проверить что минимальный возраст от 0 до 18
-            // Если minAge < 0, установить 0
-            // Если minAge > 18, установить 18
+            if (minAge < 0)
+                MinAge = 0;
+            else if (minAge > 18)
+                MinAge = 18;
+            else
+                MinAge = minAge;
             
             // TODO 1: Сохранить вместимость и продолжительность
         }
