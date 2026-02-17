@@ -35,8 +35,6 @@ namespace AmusementPark
             Capacity = capacity;
             DurationMinutes = duration;
         }
-        
-        // TODO 3: Проверить доступность по возрасту
         public bool CheckAgeRequirement(int visitorAge)
         {
              if (visitorAge >= MinAge)
@@ -45,13 +43,12 @@ namespace AmusementPark
             return false;
         }
         
-        // TODO 2: Рассчитать стоимость для группы
         public decimal CalculateGroupPrice(int peopleCount)
         {
-            // Рассчитать общую стоимость: Price * peopleCount
-            // Если группа больше 5 человек - скидка 10%
-            // Вернуть итоговую стоимость
-            return 0;
+            decimal total = Price * peopleCount;
+            if (peopleCount > 5)
+            total = total * 0.9m;
+            return total;
         }
         
         public override string ToString()
