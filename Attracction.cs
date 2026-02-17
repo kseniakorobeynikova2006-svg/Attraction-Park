@@ -32,7 +32,8 @@ namespace AmusementPark
             else
                 MinAge = minAge;
             
-            // TODO 1: Сохранить вместимость и продолжительность
+            Capacity = capacity;
+            DurationMinutes = duration;
         }
         
         // TODO 3: Проверить доступность по возрасту
