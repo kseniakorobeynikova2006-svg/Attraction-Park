@@ -8,9 +8,8 @@ namespace AmusementPark
         public decimal Price { get; set; }        // Цена билета
         public int MinAge { get; set; }           // Минимальный возраст
         public bool IsWorking { get; set; }       // Работает ли аттракцион
-        public int Capacity { get; set; }   
-        // TODO 1: Добавить свойство DurationMinutes (продолжительность сеанса в минутах)
-        
+        public int Capacity { get; set; }
+        public int DurationMinutes { get; set; }
         public Attraction(int id, string name, string type, decimal price, 
                          int minAge, int capacity, int duration)
         {
