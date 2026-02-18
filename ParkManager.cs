@@ -14,7 +14,7 @@ namespace AmusementPark
         public void AddAttraction(Attraction attraction)
         {
             attractions.Add(attraction);
-            // Добавить в rideCount с начальным значением 0
+            rideCount.Add(attraction, 0);
         }
         
         // TODO 1: Добавить посетителя
