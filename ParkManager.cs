@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq.Expressions;
 
 namespace AmusementPark
 {
@@ -48,19 +49,23 @@ namespace AmusementPark
             return result;
         }
         
-        // TODO 2: Найти посетителя по телефону
         public Visitor FindVisitorByPhone(string phone)
         {
-            // Пройти по всем посетителям
-            // Если телефон совпадает - вернуть посетителя
-            // Иначе вернуть null
+            foreach (Visitor visitor in visitors)
+            {
+                if (visitor.Phone == phone)
+                {
+                    return visitor;
+                }
+            }
             return null;
         }
-        
-        // TODO 3: Зафиксировать посещение аттракциона
         public void RecordRide(Attraction attraction)
         {
-            // Увеличить счетчик в rideCount для этого аттракциона на 1
+            if (rideCount.ContainsKey(attraction))
+            {
+                rideCount[attraction] = rideCount[attraction] + 1;
+            }
         }
         
         // TODO 3: Получить самые популярные аттракционы
