@@ -20,15 +20,17 @@ namespace AmusementPark
         {
             visitors.Add(visitor);
         }
-        
-        // TODO 2: Найти аттракционы по типу
         public List<Attraction> FindAttractionsByType(string type)
         {
             List<Attraction> result = new List<Attraction>();
             
-            // Пройти по всем аттракционам
-            // Если Type совпадает и аттракцион работает (IsWorking)
-            // Добавить в результат
+            foreach (Attraction attraction in attractions)
+            {
+                if (attraction.Type == type && attracttion.IsWorking)
+                {
+                    result.Add(attraction);
+                }
+            }
             return result;
         }
         
