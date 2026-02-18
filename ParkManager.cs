@@ -98,14 +98,20 @@ namespace AmusementPark
             return popular;
         }
         
-        // TODO 3: Получить статистику парка
         public (int visitorsCount, int attractionsCount, decimal estimatedRevenue) GetParkStats()
         {
-            // Вернуть:
-            // - Количество посетителей за сегодня
-            // - Количество работающих аттракционов
-            // - Оценочную выручку (можно из ticketBooth)
-            return (0, 0, 0);
+            int visitorsCount = visitors.Count;
+            int attractionsWorking = 0;
+            foreach (Attraction attraction in attractions)
+            {
+                if (attraction.IsWorking)
+                {
+                    attractionsWorking++;
+                }
+            }
+            
+            decimal estimatedRevenue = ticketBooth.TotalRevenue;
+            return (visitorsCount, attractionsWorking, estimatedRevenue);
         }
         
         // Готовые методы:
