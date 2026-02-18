@@ -67,14 +67,34 @@ namespace AmusementPark
                 rideCount[attraction] = rideCount[attraction] + 1;
             }
         }
-        
-        // TODO 3: Получить самые популярные аттракционы
         public List<Attraction> GetMostPopularAttractions(int count = 5)
         {
             List<Attraction> popular = new List<Attraction>();
             
-            // Отсортировать аттракционы по значению в rideCount (по убыванию)
-            // Взять первые count аттракционов
+            List<KeyValuePair<Attraction, int>> items = new List<KeyValuePair<Attraction, int>>();
+
+            foreach (var pair in RideCount)
+            {
+                items.Add(pair);
+            }
+
+        for (int i = 0; i < items.Count - 1; i++)
+            {
+                for (int j = i + 1; j < items.Count; j++)
+                {
+                    if (items[i].Value < items[j].Value)
+                    {
+                        var temp = items[i];
+                        items[i] = items[j];
+                        items[j] = temp;
+                    }
+                }
+            }
+
+            for (int i = 0; i < count && i < items.Count; i++)
+            {
+                popular.Add(items[i].Key);
+            }
             return popular;
         }
         
