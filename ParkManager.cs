@@ -1,8 +1,3 @@
-// TODO:
-// 1. Реализовать хранение аттракционов и посетителей
-// 2. Реализовать поиск аттракционов по типу и возрасту
-// 3. Реализовать учет популярности аттракционов
-
 using System.Collections.Generic;
 
 namespace AmusementPark
@@ -18,7 +13,7 @@ namespace AmusementPark
         // TODO 1: Добавить аттракцион
         public void AddAttraction(Attraction attraction)
         {
-            // Добавить аттракцион в список attractions
+            attractions.Add(attraction);
             // Добавить в rideCount с начальным значением 0
         }
         
