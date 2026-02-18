@@ -34,15 +34,17 @@ namespace AmusementPark
             return result;
         }
         
-        // TODO 2: Найти аттракционы подходящие по возрасту
         public List<Attraction> FindAttractionsByAge(int age)
         {
             List<Attraction> result = new List<Attraction>();
             
-            // Пройти по всем аттракционам
-            // Проверить через attraction.CheckAgeRequirement(age)
-            // И что аттракцион работает
-            // Добавить в результат
+            foreach (Attraction attraction in attractions)
+            {
+                if (attraction.CheckAgeRequirement(age) && attraction.IsWorking)
+                {
+                    result.Add(attraction);
+                }
+            }
             return result;
         }
         
