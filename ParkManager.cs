@@ -10,17 +10,15 @@ namespace AmusementPark
         
         private Dictionary<Attraction, int> rideCount = new Dictionary<Attraction, int>(); // Счетчик посещений
         
-        // TODO 1: Добавить аттракцион
         public void AddAttraction(Attraction attraction)
         {
             attractions.Add(attraction);
             rideCount.Add(attraction, 0);
         }
         
-        // TODO 1: Добавить посетителя
         public void AddVisitor(Visitor visitor)
         {
-            // Добавить посетителя в список visitors
+            visitors.Add(visitor);
         }
         
         // TODO 2: Найти аттракционы по типу
