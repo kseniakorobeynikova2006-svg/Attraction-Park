@@ -57,12 +57,14 @@ namespace AmusementPark
             return (false, "Не удалось продать абонемент");
         }
         
-        // TODO 2: Проверить действительность абонемента
         public bool CheckPassValidity(Visitor visitor, string passType, DateTime purchaseDate)
         {
-            // Проверить что с момента покупки не прошло больше 1 дня
-            // Для детского абонемента проверить возраст
-            // Вернуть true если абонемент действителен
+            if ((DateTime.Now - purchaseDate).TotalDays > 1)
+                return false;
+            
+            if (passType == "Детский" && visitor.CalculateAge() > 14)
+                return false;
+                
             return false;
         }
         
