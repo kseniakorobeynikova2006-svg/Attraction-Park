@@ -23,32 +23,38 @@ namespace AmusementPark
             ticketSoldToday++;
 
             return(true, $"Билет на {attraction.Name} продан за {attraction.Price} руб.");
-            
+
             return (false, "Не удалось продать билет. Проверьте возраст или работу аттракциона.");
         }
         
-        // TODO 2: Продать абонемент
         public (bool success, string message) SellPass(Visitor visitor, string passType)
         {
             decimal price = 0;
             string description = "";
             
-            // В зависимости от passType:
-            // - "дневной": 1000 руб., неограниченное количество аттракционов на день
-            // - "семейный": 2500 руб., на 4 человек, на день
-            // - "детский": 500 руб., только детские аттракционы, на день
+            if (passType == "Дневной")
+            {
+                price = 1000;
+                description = "Дневной абонемент";
+            }
+            else if (passType == "Семейный")
+            {
+                price = 2500;
+                description = "Семейный абонемент";
+            }
+            else if (passType == "Детский")
+            {
+                price = 500;
+                description = "Детский абонемент"; 
+            }
+
+            if (passType == "Детский" && visitor.Calculate.Age() > 14)
+                return (false, "Детский абонемент только для посетителей до 14 лет.");
             
-            // Установить соответствующие price и description
+            dailyRevenue += price;
             
-            // Проверить возраст для детского абонемента (только до 14 лет)
-            
-            // Если все проверки пройдены:
-            //   - Увеличить dailyRevenue на price
-            //   - Вернуть (true, $"Абонемент '{description}' продан за {price} руб.")
-            // Иначе:
-            //   - Вернуть (false, "Не удалось продать абонемент")
-            
-            return (false, "");
+            return (true, $"Абонемент '{description}' продан за {price} руб.");
+            return (false, "Не удалось продать абонемент");
         }
         
         // TODO 2: Проверить действительность абонемента
