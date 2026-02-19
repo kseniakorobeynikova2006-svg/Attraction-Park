@@ -20,14 +20,13 @@ namespace AmusementPark
             public Attraction Attraction { get; set; }
             public DateTime PurchaseDate { get; set; }
             public decimal Price { get; set; }
-            public bool IsUsed { get; set; } // Использован ли билет
+            public bool IsUsed { get; set; } 
         }
         
-        // TODO 1: Вычислить возраст
         public int CalculateAge()
         {
-            // Рассчитать возраст на основе BirthDate и текущей даты
-            // Вернуть количество полных лет
+            int age = DateTime.Now.Year - BirthDate.Year;
+            if (BirthDate.Date > DateTime.Now.AddYears(-age)) age --;
             return 0;
         }
         
