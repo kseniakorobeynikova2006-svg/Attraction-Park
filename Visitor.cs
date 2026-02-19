@@ -1,8 +1,3 @@
-// TODO:
-// 1. Добавить поле для возраста посетителя
-// 2. Реализовать учет купленных билетов
-// 3. Реализовать расчет общей стоимости посещения
-
 using System;
 using System.Collections.Generic;
 
@@ -15,7 +10,7 @@ namespace AmusementPark
         public DateTime BirthDate { get; set; }
         public string Phone { get; set; }
         
-        // TODO 1: Добавить свойство Age (возраст, вычисляется из BirthDate)
+        public int Age { get; set; }
         
         private List<Ticket> purchasedTickets = new List<Ticket>();
         private decimal totalSpent = 0;
