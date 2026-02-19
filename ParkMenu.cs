@@ -34,8 +34,6 @@ namespace AmusementPark
 
             }
         }
-        
-        // TODO 1: Найти аттракционы по возрасту
         public void FindAttractionsForAge()
         {
             Console.WriteLine("=== ПОДБОР АТТРАКЦИОНОВ ПО ВОЗРАСТУ ===");
@@ -43,9 +41,21 @@ namespace AmusementPark
             Console.Write("Введите возраст: ");
             if (int.TryParse(Console.ReadLine(), out int age))
             {
-                // Найти аттракционы через manager.FindAttractionsByAge(age)
-                // Вывести подходящие аттракционы
-                // Если не найдено - сообщить
+                var attractions = manager.FindAttractionsByAge(age);
+
+                if (attractions.Count > 0)
+                {
+                    Console.WriteLine($"Найдено {attractions.Count} подходящих аттракционов:");
+                    foreach (var attraction in attractions)
+                    {
+                        Console.WriteLine($"{attraction.Id}. {attraction.Name} - {attraction.Type}, {attraction.Price} руб.");
+
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Нет подходящих аттракционов для этого возраста");
+                }
             }
         }
         
