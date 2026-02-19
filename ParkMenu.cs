@@ -1,8 +1,3 @@
-// TODO:
-// 1. Реализовать просмотр аттракционов с фильтрацией
-// 2. Реализовать покупку билетов и абонементов
-// 3. Реализовать отчеты и статистику
-
 using System;
 
 namespace AmusementPark
@@ -19,7 +14,6 @@ namespace AmusementPark
         
         private void InitializeData()
         {
-            // Инициализация аттракционов
             manager.AddAttraction(new Attraction(1, "Американские горки", "экстремальный", 300, 12, 20, 5));
             manager.AddAttraction(new Attraction(2, "Колесо обозрения", "семейный", 200, 6, 30, 15));
             manager.AddAttraction(new Attraction(3, "Детская карусель", "детский", 100, 3, 15, 10));
@@ -27,16 +21,18 @@ namespace AmusementPark
             manager.AddAttraction(new Attraction(5, "Лодочки", "семейный", 150, 5, 20, 12));
             manager.AddAttraction(new Attraction(6, "Батутный центр", "детский", 120, 4, 25, 30));
         }
-        
-        // TODO 1: Показать все аттракционы
         public void ShowAllAttractions()
         {
             Console.WriteLine("=== ВСЕ АТТРАКЦИОНЫ ===");
-            
-            // Получить все аттракционы через manager.GetAllAttractions()
-            // Вывести каждый аттракцион с информацией:
-            // - Название, тип, цена, минимальный возраст
-            // - Указать работает ли (IsWorking)
+
+            var attractions = manager.GetAllAttractions();
+
+            foreach (var attraction in attractions)
+            {
+                string workingStatus = attraction.IsWorking ? "Работает" : "Не работает";
+                Console.WriteLine($"{attraction.Id}. {attraction.Name} - {attraction.Type}, {attraction.Price} руб., от {attraction.MinAge} лет, {attraction.DurationMinutes} мин. [{workingStatus}]");
+
+            }
         }
         
         // TODO 1: Найти аттракционы по возрасту
