@@ -1,10 +1,6 @@
-// TODO:
-// 1. Реализовать продажу билетов на аттракционы
-// 2. Реализовать работу с абонементами (дневной, семейный)
-// 3. Реализовать учет выручки
-
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 
 namespace AmusementPark
 {
@@ -14,20 +10,21 @@ namespace AmusementPark
         private decimal dailyRevenue = 0;
         private int ticketsSoldToday = 0;
         
-        // TODO 1: Продать билет посетителю
         public (bool success, string message) SellTicket(Visitor visitor, Attraction attraction)
         {
-            // Проверить работает ли аттракцион
-            // Проверить возрастные ограничения через visitor.CalculateAge() и attraction.CheckAgeRequirement()
-            // Если проверки пройдены:
-            //   - Вызвать visitor.BuyTicket(attraction)
-            //   - Увеличить dailyRevenue на цену аттракциона
-            //   - Увеличить ticketsSoldToday на 1
-            //   - Вернуть (true, $"Билет на {attraction.Name} продан за {attraction.Price} руб.")
-            // Иначе:
-            //   - Вернуть (false, "Не удалось продать билет. Проверьте возраст или работу аттракциона.")
+            if(!attraction.IsWorking)
+                return (false, "Аттракцион не работает.");
             
-            return (false, "");
+            if (!attraction.CheckAgeRequirement(visitor.CalculateAge()))
+                return (false, "Возраст не подходит для этого аттракциона.");
+
+            visitor.BuyTicket(attraction);
+            dailyRevenue += attraction.Price;
+            ticketSoldToday++;
+
+            return(true, $"Билет на {attraction.Name} продан за {attraction.Price} руб.");
+            
+            return (false, "Не удалось продать билет. Проверьте возраст или работу аттракциона.");
         }
         
         // TODO 2: Продать абонемент
