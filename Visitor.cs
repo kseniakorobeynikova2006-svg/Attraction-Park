@@ -30,20 +30,23 @@ namespace AmusementPark
             return 0;
         }
         
-        // TODO 2: Купить билет на аттракцион
         public bool BuyTicket(Attraction attraction)
         {
-            // Проверить работает ли аттракцион (attraction.IsWorking)
-            // Проверить возрастное ограничение через attraction.CheckAgeRequirement()
-            // Если обе проверки пройдены:
-            //   - Создать новый Ticket
-            //   - Установить текущую дату, аттракцион и цену
-            //   - IsUsed = false
-            //   - Добавить в purchasedTickets
-            //   - Увеличить totalSpent на цену
-            //   - Вернуть true
-            // Иначе:
-            //   - Вернуть false
+            if (attraction.IsWorking && attraction.CheckAgeRequirement(CalculateAge()))
+            {
+                Ticket newTicket = new Ticket
+                {
+                    Attraction = attraction,
+                    PurchaseDate = DateTime.Now,
+                    Price = attraction.Price,
+                    IsUsed = false
+                };
+
+                purchasedTickets.Add(newTicket);
+                totalSpent += attraction.Price;
+                
+                return true;
+            }
             return false;
         }
         
