@@ -95,7 +95,7 @@ namespace AmusementPark
                 }
                 else
                 {
-                    Console.WriteLine("Аттракцион не найден или не работает")
+                    Console.WriteLine("Аттракцион не найден или не работает");
                 }
             }
         }
@@ -131,7 +131,7 @@ namespace AmusementPark
 
                 if (success)
                 {
-                    Console.WriteLine($"Абонемент '{passType}' успешно куплен!")
+                    Console.WriteLine($"Абонемент '{passType}' успешно куплен!");
                     visitor.ShowTickets();
                 }
                 else
@@ -184,20 +184,24 @@ namespace AmusementPark
             }
         }
         
-        // TODO 3: Показать статистику
         public void ShowParkStats()
         {
             Console.WriteLine("=== СТАТИСТИКА ПАРКА ===");
             
-            // Получить статистику парка через manager.GetParkStats()
-            // Вывести:
-            // - Количество посетителей сегодня
-            // - Количество работающих аттракционов
-            // - Выручку за день
-            
-            // Показать популярные аттракционы через manager.GetMostPopularAttractions()
+            var stats = manager.GetParkStats();
+
+            Console.WriteLine($"Посетителей сегодня: {stats.visitorsCount}");
+            Console.WriteLine($"Работающих аттракционов: {stats.attractionsCount}");
+            Console.WriteLine($"Выручка за день: {stats.estimatedRevenue} руб.");
+
+            Console.WriteLine("\nПопулярные аттракционы:");
+            var popular = manager.GetMostPopularAttractions(3);
+            foreach (var attraction in popular)
+            {
+                Console.WriteLine($"- {attraction.Name}");
+            }
+
         }
-        
         // Готовый метод - главное меню
         public void ShowMainMenu()
         {
