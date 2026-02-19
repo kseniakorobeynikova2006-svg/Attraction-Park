@@ -86,7 +86,7 @@ namespace AmusementPark
         {
             Console.WriteLine($"Посетитель: {FullName}");
             Console.WriteLine($"Дата рождения: {BirthDate:dd.MM.yyyy}");
-            // TODO 1: Вывести возраст
+            Console.WriteLine($"Возраст: {CalculateAge()} лет")
             Console.WriteLine($"Телефон: {Phone}");
             Console.WriteLine($"Куплено билетов: {purchasedTickets.Count}");
             Console.WriteLine($"Потрачено всего: {totalSpent} руб.");
