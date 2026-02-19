@@ -100,7 +100,6 @@ namespace AmusementPark
             }
         }
         
-        // TODO 2: Купить абонемент
         public void BuyPass()
         {
             Console.WriteLine("=== ПОКУПКА АБОНЕМЕНТА ===");
@@ -128,8 +127,17 @@ namespace AmusementPark
                     return;
                 }
                 
-                // Продать абонемент через manager.GetTicketBooth().SellPass()
-                // Вывести результат
+                bool success = manager.GetTicketBooth().SellPass(visitor, passType, passPrice);
+
+                if (success)
+                {
+                    Console.WriteLine($"Абонемент '{passType}' успешно куплен!")
+                    visitor.ShowTickets();
+                }
+                else
+                {
+                    Console.WriteLine("Не удалось купить абонемент. ");
+                }
             }
         }
         
