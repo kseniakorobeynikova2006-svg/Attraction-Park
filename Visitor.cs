@@ -68,13 +68,17 @@ namespace AmusementPark
             return totalSpent;
         }
         
-        // TODO 3: Показать неиспользованные билеты
         public List<Ticket> GetUnusedTickets()
         {
             List<Ticket> unused = new List<Ticket>();
             
-            // Пройти по purchasedTickets
-            // Добавить в unused те билеты, где IsUsed == false
+            foreach (Ticket ticket in purchasedTickets)
+            {
+                if (!ticket.IsUsed)
+                {
+                    unused.Add(ticket);
+                }
+            }
             return unused;
         }
         
