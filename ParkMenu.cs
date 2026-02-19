@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 
 namespace AmusementPark
 {
@@ -58,18 +59,45 @@ namespace AmusementPark
                 }
             }
         }
-        
-        // TODO 2: Купить билет
+
         public void BuyTicket()
         {
             Console.WriteLine("=== ПОКУПКА БИЛЕТА ===");
             
-            // 1. Запросить телефон посетителя
-            // 2. Найти или зарегистрировать посетителя
-            // 3. Показать доступные аттракционы
-            // 4. Запросить код аттракциона
-            // 5. Продать билет через manager.GetTicketBooth().SellTicket()
-            // 6. Вывести результат и чек если успешно
+            Console.Write("Введите телефон посетителя: ");
+            string phone = Console.ReadLine();
+
+            VisitAttraction visitor = manager.FindVisitorByPhone(phone);
+            if (visitor == null)
+            {
+                Console.WriteLine("Посетитель не найден. Сначала зарегистрируйтесь");
+                return;
+            }
+            ShowAllAttractions();
+            Console.Write("Введите код аттракциона: ");
+            if (int.TryParse(Console.ReadLine(), out int attractionId))
+            {
+                Attraction attraction = manager.GetAttractionById(attractionId);
+                if (attraction != null && attraction.IsWorking)
+                {
+                    bool success = manager.GetTicketBooth().SellTicket(visitor, attraction);
+
+                    if (success)
+                    {
+                        Console.WriteLine($"Билет на {attraction.Name} успешно куплен!");
+                        Console.WriteLine($"Цена: {attraction.Price} руб.");
+                        visitor.ShowTickets();
+                    }
+                    else
+                    {
+                        Console.WriteLine("Не удалось купить билет.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Аттракцион не найден или не работает")
+                }
+            }
         }
         
         // TODO 2: Купить абонемент
