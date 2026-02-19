@@ -50,16 +50,16 @@ namespace AmusementPark
             return false;
         }
         
-        // TODO 2: Использовать билет
         public bool UseTicket(Attraction attraction)
         {
-            // Найти билет на этот аттракцион в purchasedTickets
-            // Который еще не использован (IsUsed == false)
-            // Если найден:
-            //   - Установить IsUsed = true
-            //   - Вернуть true
-            // Иначе:
-            //   - Вернуть false
+            foreach (Ticket ticket in purchasedTickets)
+            {
+                if (ticket.Attraction == attraction && !ticket.IsUsed)
+                {
+                    ticked.IsUsed = true;
+                    return true;
+                }
+            }
             return false;
         }
         
