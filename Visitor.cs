@@ -63,11 +63,9 @@ namespace AmusementPark
             return false;
         }
         
-        // TODO 3: Рассчитать общую стоимость
         public decimal CalculateTotalSpent()
         {
-            // Вернуть сумму всех купленных билетов (можно из totalSpent)
-            return 0;
+            return totalSpent;
         }
         
         // TODO 3: Показать неиспользованные билеты
