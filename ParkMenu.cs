@@ -1,0 +1,242 @@
+// TODO:
+// 1. Реализовать просмотр аттракционов с фильтрацией
+// 2. Реализовать покупку билетов и абонементов
+// 3. Реализовать отчеты и статистику
+
+using System;
+
+namespace AmusementPark
+{
+    public class ParkMenu
+    {
+        private ParkManager manager;
+        
+        public ParkMenu()
+        {
+            manager = new ParkManager();
+            InitializeData();
+        }
+        
+        private void InitializeData()
+        {
+            // Инициализация аттракционов
+            manager.AddAttraction(new Attraction(1, "Американские горки", "экстремальный", 300, 12, 20, 5));
+            manager.AddAttraction(new Attraction(2, "Колесо обозрения", "семейный", 200, 6, 30, 15));
+            manager.AddAttraction(new Attraction(3, "Детская карусель", "детский", 100, 3, 15, 10));
+            manager.AddAttraction(new Attraction(4, "Комната страха", "экстремальный", 250, 14, 10, 8));
+            manager.AddAttraction(new Attraction(5, "Лодочки", "семейный", 150, 5, 20, 12));
+            manager.AddAttraction(new Attraction(6, "Батутный центр", "детский", 120, 4, 25, 30));
+        }
+        
+        // TODO 1: Показать все аттракционы
+        public void ShowAllAttractions()
+        {
+            Console.WriteLine("=== ВСЕ АТТРАКЦИОНЫ ===");
+            
+            // Получить все аттракционы через manager.GetAllAttractions()
+            // Вывести каждый аттракцион с информацией:
+            // - Название, тип, цена, минимальный возраст
+            // - Указать работает ли (IsWorking)
+        }
+        
+        // TODO 1: Найти аттракционы по возрасту
+        public void FindAttractionsForAge()
+        {
+            Console.WriteLine("=== ПОДБОР АТТРАКЦИОНОВ ПО ВОЗРАСТУ ===");
+            
+            Console.Write("Введите возраст: ");
+            if (int.TryParse(Console.ReadLine(), out int age))
+            {
+                // Найти аттракционы через manager.FindAttractionsByAge(age)
+                // Вывести подходящие аттракционы
+                // Если не найдено - сообщить
+            }
+        }
+        
+        // TODO 2: Купить билет
+        public void BuyTicket()
+        {
+            Console.WriteLine("=== ПОКУПКА БИЛЕТА ===");
+            
+            // 1. Запросить телефон посетителя
+            // 2. Найти или зарегистрировать посетителя
+            // 3. Показать доступные аттракционы
+            // 4. Запросить код аттракциона
+            // 5. Продать билет через manager.GetTicketBooth().SellTicket()
+            // 6. Вывести результат и чек если успешно
+        }
+        
+        // TODO 2: Купить абонемент
+        public void BuyPass()
+        {
+            Console.WriteLine("=== ПОКУПКА АБОНЕМЕНТА ===");
+            Console.WriteLine("1. Дневной абонемент (1000 руб.)");
+            Console.WriteLine("2. Семейный абонемент (2500 руб.)");
+            Console.WriteLine("3. Детский абонемент (500 руб.)");
+            Console.Write("Выберите тип: ");
+            
+            string choice = Console.ReadLine();
+            string passType = "";
+            
+            if (choice == "1") passType = "дневной";
+            else if (choice == "2") passType = "семейный";
+            else if (choice == "3") passType = "детский";
+            
+            if (!string.IsNullOrEmpty(passType))
+            {
+                Console.Write("Введите телефон посетителя: ");
+                string phone = Console.ReadLine();
+                
+                Visitor visitor = manager.FindVisitorByPhone(phone);
+                if (visitor == null)
+                {
+                    Console.WriteLine("Посетитель не найден. Сначала зарегистрируйтесь.");
+                    return;
+                }
+                
+                // Продать абонемент через manager.GetTicketBooth().SellPass()
+                // Вывести результат
+            }
+        }
+        
+        // TODO 3: Посетить аттракцион
+        public void VisitAttraction()
+        {
+            Console.WriteLine("=== ПОСЕЩЕНИЕ АТТРАКЦИОНА ===");
+            
+            // 1. Запросить телефон посетителя
+            // 2. Найти посетителя
+            // 3. Показать его неиспользованные билеты
+            // 4. Запросить код аттракциона
+            // 5. Использовать билет через visitor.UseTicket()
+            // 6. Зафиксировать посещение через manager.RecordRide()
+            // 7. Выдать информацию о времени ожидания и т.д.
+        }
+        
+        // TODO 3: Показать статистику
+        public void ShowParkStats()
+        {
+            Console.WriteLine("=== СТАТИСТИКА ПАРКА ===");
+            
+            // Получить статистику парка через manager.GetParkStats()
+            // Вывести:
+            // - Количество посетителей сегодня
+            // - Количество работающих аттракционов
+            // - Выручку за день
+            
+            // Показать популярные аттракционы через manager.GetMostPopularAttractions()
+        }
+        
+        // Готовый метод - главное меню
+        public void ShowMainMenu()
+        {
+            bool running = true;
+            
+            while (running)
+            {
+                Console.Clear();
+                Console.WriteLine("=== ПАРК АТТРАКЦИОНОВ 'РАДОСТЬ' ===");
+                Console.WriteLine("1. Все аттракционы");
+                Console.WriteLine("2. Подобрать по возрасту");
+                Console.WriteLine("3. Купить билет");
+                Console.WriteLine("4. Купить абонемент");
+                Console.WriteLine("5. Посетить аттракцион");
+                Console.WriteLine("6. Статистика парка");
+                Console.WriteLine("7. Регистрация посетителя");
+                Console.WriteLine("8. Найти посетителя");
+                Console.WriteLine("9. Выход");
+                Console.Write("Выберите: ");
+                
+                string choice = Console.ReadLine();
+                
+                switch (choice)
+                {
+                    case "1":
+                        ShowAllAttractions();
+                        break;
+                    case "2":
+                        FindAttractionsForAge();
+                        break;
+                    case "3":
+                        BuyTicket();
+                        break;
+                    case "4":
+                        BuyPass();
+                        break;
+                    case "5":
+                        VisitAttraction();
+                        break;
+                    case "6":
+                        ShowParkStats();
+                        break;
+                    case "7":
+                        RegisterVisitor();
+                        break;
+                    case "8":
+                        FindVisitor();
+                        break;
+                    case "9":
+                        running = false;
+                        break;
+                    default:
+                        Console.WriteLine("Неверный выбор!");
+                        break;
+                }
+                
+                if (running)
+                {
+                    Console.WriteLine("\nНажмите Enter...");
+                    Console.ReadLine();
+                }
+            }
+        }
+        
+        // Метод регистрации посетителя
+        private void RegisterVisitor()
+        {
+            Console.WriteLine("=== РЕГИСТРАЦИЯ ПОСЕТИТЕЛЯ ===");
+            
+            Console.Write("ФИО: ");
+            string name = Console.ReadLine();
+            
+            Console.Write("Дата рождения (дд.мм.гггг): ");
+            if (DateTime.TryParse(Console.ReadLine(), out DateTime birthDate))
+            {
+                Console.Write("Телефон: ");
+                string phone = Console.ReadLine();
+                
+                Visitor visitor = new Visitor 
+                { 
+                    FullName = name, 
+                    BirthDate = birthDate, 
+                    Phone = phone 
+                };
+                
+                manager.AddVisitor(visitor);
+                Console.WriteLine($"Посетитель зарегистрирован. ID: {visitor.Id}");
+                visitor.ShowVisitorInfo();
+            }
+            else
+            {
+                Console.WriteLine("Неверный формат даты");
+            }
+        }
+        
+        // Метод поиска посетителя
+        private void FindVisitor()
+        {
+            Console.Write("Введите телефон посетителя: ");
+            string phone = Console.ReadLine();
+            
+            Visitor visitor = manager.FindVisitorByPhone(phone);
+            if (visitor != null)
+            {
+                visitor.ShowVisitorInfo();
+            }
+            else
+            {
+                Console.WriteLine("Посетитель не найден");
+            }
+        }
+    }
+}
