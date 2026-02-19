@@ -64,18 +64,17 @@ namespace AmusementPark
             
             if (passType == "Детский" && visitor.CalculateAge() > 14)
                 return false;
-                
+
             return false;
         }
         
-        // TODO 3: Получить отчет за день
         public (decimal revenue, int tickets, decimal avgTicketPrice) GetDailyReport()
         {
-            // Вернуть:
-            // - Общую выручку (dailyRevenue)
-            // - Количество проданных билетов (ticketsSoldToday)
-            // - Среднюю цену билета (выручка / количество, если количество > 0)
-            return (0, 0, 0);
+            decimal avgPrice = 0;
+            if (ticketsSoldToday > 0)
+                avgPrice = dailyRevenue / ticketsSoldToday;
+
+            return (dailyRevenue, ticketsSoldToday, avgPrice);
         }
         
         // TODO 3: Создать чек
