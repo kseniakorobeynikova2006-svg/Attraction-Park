@@ -20,7 +20,7 @@ namespace AmusementPark
 
             visitor.BuyTicket(attraction);
             dailyRevenue += attraction.Price;
-            ticketSoldToday++;
+            ticketsSoldToday++;
 
             return(true, $"Билет на {attraction.Name} продан за {attraction.Price} руб.");
 
@@ -48,7 +48,7 @@ namespace AmusementPark
                 description = "Детский абонемент"; 
             }
 
-            if (passType == "Детский" && visitor.Calculate.Age() > 14)
+            if (passType == "Детский" && visitor.CalculateAge() > 14)
                 return (false, "Детский абонемент только для посетителей до 14 лет.");
             
             dailyRevenue += price;
@@ -57,6 +57,10 @@ namespace AmusementPark
             return (false, "Не удалось продать абонемент");
         }
         
+        public decimal GetDailyRevenue()
+{
+    return dailyRevenue;
+}
         public bool CheckPassValidity(Visitor visitor, string passType, DateTime purchaseDate)
         {
             if ((DateTime.Now - purchaseDate).TotalDays > 1)

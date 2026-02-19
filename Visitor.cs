@@ -56,7 +56,7 @@ namespace AmusementPark
             {
                 if (ticket.Attraction == attraction && !ticket.IsUsed)
                 {
-                    ticked.IsUsed = true;
+                    ticket.IsUsed = true;
                     return true;
                 }
             }
@@ -86,7 +86,7 @@ namespace AmusementPark
         {
             Console.WriteLine($"Посетитель: {FullName}");
             Console.WriteLine($"Дата рождения: {BirthDate:dd.MM.yyyy}");
-            Console.WriteLine($"Возраст: {CalculateAge()} лет")
+            Console.WriteLine($"Возраст: {CalculateAge()} лет");
             Console.WriteLine($"Телефон: {Phone}");
             Console.WriteLine($"Куплено билетов: {purchasedTickets.Count}");
             Console.WriteLine($"Потрачено всего: {totalSpent} руб.");

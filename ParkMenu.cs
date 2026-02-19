@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using AmusementPark;
 using System.Data;
 
 namespace AmusementPark
@@ -67,7 +69,7 @@ namespace AmusementPark
             Console.Write("Введите телефон посетителя: ");
             string phone = Console.ReadLine();
 
-            VisitAttraction visitor = manager.FindVisitorByPhone(phone);
+            Visitor visitor = manager.FindVisitorByPhone(phone);
             if (visitor == null)
             {
                 Console.WriteLine("Посетитель не найден. Сначала зарегистрируйтесь");
@@ -80,13 +82,13 @@ namespace AmusementPark
                 Attraction attraction = manager.GetAttractionById(attractionId);
                 if (attraction != null && attraction.IsWorking)
                 {
-                    bool success = manager.GetTicketBooth().SellTicket(visitor, attraction);
+                    var result = manager.GetTicketBooth().SellTicket(visitor, attraction);
 
-                    if (success)
+                    if (result.success)
                     {
                         Console.WriteLine($"Билет на {attraction.Name} успешно куплен!");
                         Console.WriteLine($"Цена: {attraction.Price} руб.");
-                        visitor.ShowTickets();
+                        // visitor.ShowTickets();
                     }
                     else
                     {
@@ -110,6 +112,7 @@ namespace AmusementPark
             
             string choice = Console.ReadLine();
             string passType = "";
+            decimal passPrice = 0;
             
             if (choice == "1") passType = "дневной";
             else if (choice == "2") passType = "семейный";
@@ -127,12 +130,12 @@ namespace AmusementPark
                     return;
                 }
                 
-                bool success = manager.GetTicketBooth().SellPass(visitor, passType, passPrice);
+                var result = manager.GetTicketBooth().SellPass(visitor, passType);
 
-                if (success)
+                if (result.success)
                 {
                     Console.WriteLine($"Абонемент '{passType}' успешно куплен!");
-                    visitor.ShowTickets();
+                    // visitor.ShowTickets();
                 }
                 else
                 {
@@ -141,48 +144,38 @@ namespace AmusementPark
             }
         }
         
-        public void VisitAttraction()
+      public void VisitAttraction()
+{
+    Console.WriteLine("=== ПОСЕЩЕНИЕ АТТРАКЦИОНА ===");
+    
+    Console.Write("Введите телефон посетителя: ");
+    string phone = Console.ReadLine();
+    
+    Visitor visitor = manager.FindVisitorByPhone(phone);
+    if (visitor == null)
+    {
+        Console.WriteLine("Посетитель не найден.");
+        return;
+    }
+    
+    Console.Write("Введите код аттракциона: ");
+    if (int.TryParse(Console.ReadLine(), out int attractionId))
+    {
+        Attraction attraction = manager.GetAttractionById(attractionId);
+        if (attraction != null && attraction.IsWorking)
         {
-            Console.WriteLine("=== ПОСЕЩЕНИЕ АТТРАКЦИОНА ===");
-            
-            Console.Write("Введите телефон посетителя: ");
-            string phone = Console.ReadLine();
-
-            VisitAttraction visitor = manager.FindVisitorByPhone(phone);
-            if (visitor == null)
+            if (visitor.UseTicket(attraction))
             {
-                Console.WriteLine("Посетитель не найден.");
-                return;
+                manager.RecordRide(attraction);
+                Console.WriteLine($"Добро пожаловать на {attraction.Name}!");
             }
-
-            visitor.ShowTickets();
-
-            Console.Write("Введите код аттракциона: ");
-            if (int.TryPass(Console.ReadLine(), out int attractionId))
+            else
             {
-                attractionId attraction = manager.GetAttractionById(attractionId);
-                if (attraction != null && attraction.IsWorking)
-                {
-                    if (visitor.UseTicket(attractionId))
-                    {
-                        manager.RecordRide(attraction);
-
-                        Console.WriteLine($"Добро пожаловать на {attraction.Name}!");
-                        Console.WriteLine($"Продолжительность: {attraction.DuretionMinutes} мин.");
-                        Console.WriteLine($"Время ожидания: примерно 5-10 минут.");
-                        Console.WriteLine($"Осталось билетов: {visitor.TicketCount}");
-                    }
-                    else
-                    {
-                        Console.WriteLine("У вас нет билета на этот аттракцион.");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Аттракцион не найден или не работает.");
-                }
+                Console.WriteLine("У вас нет билета.");
             }
         }
+    }
+}
         
         public void ShowParkStats()
         {

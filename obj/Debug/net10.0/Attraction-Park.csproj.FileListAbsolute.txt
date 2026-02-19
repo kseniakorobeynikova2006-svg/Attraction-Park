@@ -1,0 +1,15 @@
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.AssemblyInfoInputs.cache
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.AssemblyInfo.cs
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.csproj.CoreCompileInputs.cache
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.sourcelink.json
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\bin\Debug\net10.0\Attraction-Park.exe
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\bin\Debug\net10.0\Attraction-Park.deps.json
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\bin\Debug\net10.0\Attraction-Park.runtimeconfig.json
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\bin\Debug\net10.0\Attraction-Park.dll
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\bin\Debug\net10.0\Attraction-Park.pdb
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.dll
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\refint\Attraction-Park.dll
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.pdb
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\Attraction-Park.genruntimeconfig.cache
+C:\Users\Ксения\OneDrive\Documenti\gitprojects\Attraction-Park\obj\Debug\net10.0\ref\Attraction-Park.dll

@@ -27,7 +27,7 @@ namespace AmusementPark
             
             foreach (Attraction attraction in attractions)
             {
-                if (attraction.Type == type && attracttion.IsWorking)
+                if (attraction.Type == type && attraction.IsWorking)
                 {
                     result.Add(attraction);
                 }
@@ -73,7 +73,7 @@ namespace AmusementPark
             
             List<KeyValuePair<Attraction, int>> items = new List<KeyValuePair<Attraction, int>>();
 
-            foreach (var pair in RideCount)
+            foreach (var pair in rideCount)
             {
                 items.Add(pair);
             }
@@ -110,7 +110,7 @@ namespace AmusementPark
                 }
             }
             
-            decimal estimatedRevenue = ticketBooth.TotalRevenue;
+            decimal estimatedRevenue = ticketBooth.GetDailyRevenue();
             return (visitorsCount, attractionsWorking, estimatedRevenue);
         }
         
