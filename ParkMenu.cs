@@ -141,18 +141,47 @@ namespace AmusementPark
             }
         }
         
-        // TODO 3: Посетить аттракцион
         public void VisitAttraction()
         {
             Console.WriteLine("=== ПОСЕЩЕНИЕ АТТРАКЦИОНА ===");
             
-            // 1. Запросить телефон посетителя
-            // 2. Найти посетителя
-            // 3. Показать его неиспользованные билеты
-            // 4. Запросить код аттракциона
-            // 5. Использовать билет через visitor.UseTicket()
-            // 6. Зафиксировать посещение через manager.RecordRide()
-            // 7. Выдать информацию о времени ожидания и т.д.
+            Console.Write("Введите телефон посетителя: ");
+            string phone = Console.ReadLine();
+
+            VisitAttraction visitor = manager.FindVisitorByPhone(phone);
+            if (visitor == null)
+            {
+                Console.WriteLine("Посетитель не найден.");
+                return;
+            }
+
+            visitor.ShowTickets();
+
+            Console.Write("Введите код аттракциона: ");
+            if (int.TryPass(Console.ReadLine(), out int attractionId))
+            {
+                attractionId attraction = manager.GetAttractionById(attractionId);
+                if (attraction != null && attraction.IsWorking)
+                {
+                    if (visitor.UseTicket(attractionId))
+                    {
+                        manager.RecordRide(attraction);
+
+                        Console.WriteLine($"Добро пожаловать на {attraction.Name}!");
+                        Console.WriteLine($"Продолжительность: {attraction.DuretionMinutes} мин.");
+                        Console.WriteLine($"Время ожидания: примерно 5-10 минут.");
+                        Console.WriteLine($"Осталось билетов: {visitor.TicketCount}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("У вас нет билета на этот аттракцион.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Аттракцион не найден или не работает.");
+                }
+            }
         }
         
         // TODO 3: Показать статистику
